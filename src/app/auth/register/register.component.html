@@ -1,0 +1,38 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+    <form [formGroup]="regForm" (ngSubmit)="onRegister()">
+      <h2>Create Account</h2>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" placeholder="Full Name">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="Email">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" [type]="hidePassword() ? 'password' : 'text'">
+        
+        <button mat-icon-button matSuffix (click)="togglePassword($event)" type="button">
+          <mat-icon>{{hidePassword() ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+
+        @if (regForm.get('password')?.invalid && regForm.get('password')?.touched) {
+          <mat-error>Password must be at least 6 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <button 
+        mat-raised-button 
+        color="accent" 
+        type="submit" 
+        [disabled]="regForm.invalid" 
+        class="submit-btn full-width sharp-button">Register
+      </button>
+    </form>
+  </mat-card>
+</div>

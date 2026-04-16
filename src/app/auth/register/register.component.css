@@ -1,0 +1,16 @@
+.sharp-button,
+.submit-btn,
+button[mat-icon-button] {
+  border-radius: 0 !important;
+}
+
+::ng-deep .mdc-button, 
+::ng-deep .mdc-button__ripple,
+::ng-deep .mat-mdc-raised-button,
+::ng-deep .mat-mdc-icon-button {
+  border-radius: 0 !important;
+}
+
+.full-width {
+  width: 100%;
+}

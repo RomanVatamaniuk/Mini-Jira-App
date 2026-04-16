@@ -1,0 +1,16 @@
+<div class="column">
+  <div class="progress-panel text-center mb-3">
+    <h5>{{ title }} ({{ tasks.length }})</h5>
+  </div>
+  
+  <div class="card-holder d-flex flex-column gap-2"
+     cdkDropList
+     [cdkDropListData]="tasks"
+     [id]="title"
+     (cdkDropListDropped)="onDrop($event)">
+     
+    @for(item of tasks; track item.id) {
+      <app-task-card [task]="item" cdkDrag></app-task-card>
+    }
+  </div>
+</div>

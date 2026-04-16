@@ -1,0 +1,61 @@
+<div class="container p-4">
+  <app-action-buttons 
+    (edit)="openEditDialog()" 
+    (delete)="openDeleteDialog()">
+  </app-action-buttons>
+
+  @if (task(); as t) {
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <div class="d-flex justify-content-between w-100 align-items-center">
+          <mat-card-title class="fs-2">{{ t.name }}</mat-card-title>
+          <span class="badge" [ngClass]="'status-' + t.status.replace(' ', '-')">
+            {{ t.status }}
+          </span>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content class="mt-4">
+        <div class="row">
+          <div class="col-md-8">
+            <h5>Description</h5>
+            <p class="full-description">{{ t.description }}</p>
+          </div>
+          
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Status</mat-label>
+              <mat-select [value]="t.status" (selectionChange)="onStatusChange($event.value)">
+                @for (status of statuses; track status) {
+                  <mat-option [value]="status">{{ status }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Assignee</mat-label>
+              <mat-select [value]="t.userId" (selectionChange)="onAssigneeChange($event.value)">
+                @for (user of users(); track user.email) {
+                  <mat-option [value]="user.email">
+                    {{ user.name }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="metadata-grid">
+          <div>
+            <strong>Estimate:</strong> {{ t.estimate }} hours
+          </div>
+          <div>
+            <strong>Created:</strong> {{ t.createdAt | date:'medium' }}
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

@@ -1,0 +1,61 @@
+<h2 mat-dialog-title>{{ data?.task ? 'Edit Task' : 'Create New Task' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="taskForm" class="d-flex flex-column gap-2 responsive-form">
+    <mat-form-field appearance="outline" class="mt-2">
+      <mat-label>Task Name</mat-label>
+      <input matInput formControlName="name">
+
+      @if (taskForm.get('name')?.hasError('maxlength')) {
+        <mat-error>Name cannot be longer than 30 characters</mat-error>
+      }
+      @if (taskForm.get('name')?.hasError('required')) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Estimate (h)</mat-label>
+          <input matInput type="number" formControlName="estimate">
+        </mat-form-field>
+      </div>
+
+      @if (data?.task) {
+        <div class="col-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              @for (s of statuses; track s) {
+                <mat-option [value]="s">{{ s }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      }
+    </div>
+
+    @if (data?.task) {
+      <mat-form-field appearance="outline">
+        <mat-label>Assignee</mat-label>
+        <mat-select formControlName="userId">
+          @for (user of users; track user.email) {
+            <mat-option [value]="user.email">{{ user.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="taskForm.invalid" (click)="onSave()">
+    {{ data?.task ? 'Update' : 'Create' }}
+  </button>  
+</mat-dialog-actions>

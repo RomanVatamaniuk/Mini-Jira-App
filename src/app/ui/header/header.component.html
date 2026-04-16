@@ -1,0 +1,17 @@
+<mat-toolbar color="primary">
+  <div class="w-100 d-flex justify-content-between align-items-center flex-wrap">
+    <div class="logo" style="cursor: pointer" routerLink="/dashboard">Mini Jira App</div>
+
+    <div class="auth-group d-flex align-items-center">
+      @if (!authService.currentUser()) {
+        <button mat-button routerLink="/login">Login</button>
+        <button mat-button routerLink="/register">Register</button>
+      } @else {
+        <div class="welcome-msg me-3" >
+          Welcome, <router-link routerLink="/profile" style="cursor: pointer; text-decoration: underline; color:rgb(104, 104, 247)">{{ authService.currentUser()?.name }}</router-link>
+        </div>
+        <button mat-button (click)="authService.logout()">Logout</button>
+      }
+    </div>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,14 @@
+<mat-card class="task-card" (click)="goToDetails()">
+  <mat-card-header>
+    <mat-card-title>{{ task.name }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="mt-2">
+    <p class="description" [title]="task.description">
+      {{ truncatedDescription }}
+    </p>
+    
+    <div class="metadata">
+      <small><strong>Estimate:</strong> {{ task.estimate }}h</small>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,7 @@
+.sharp-button {
+  border-radius: 0 !important;
+}
+
+::ng-deep .sharp-button .mdc-button__ripple {
+  border-radius: 0 !important;
+}

@@ -1,0 +1,44 @@
+.sharp-button {
+  border-radius: 0% !important; 
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 1px;
+  
+  background-color: #0052cc !important; 
+  color: white !important;
+  height: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sharp-button:hover {
+  background-color: #0747a6 !important;
+}
+
+.button-row {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.gap-3 {
+  gap: 1rem !important;
+}
+
+.board-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .board-container {
+    flex-direction: column; 
+    align-items: center;
+  }
+  
+  .button-row {
+    justify-content: center;
+  }
+}

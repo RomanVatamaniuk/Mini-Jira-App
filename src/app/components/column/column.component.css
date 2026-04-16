@@ -1,0 +1,40 @@
+.column {
+    width: 100%;       
+    max-width: 22rem; 
+    min-width: 18rem;
+    margin-bottom: 2rem;
+}
+
+.card-holder {
+    min-height: 200px; 
+    border-left: 2px solid #d1d1d1;
+    border-right: 2px solid #d1d1d1;
+    padding: 0 10px;
+    padding-bottom: 20px;
+}
+
+.progress-panel {
+    background-color: #ededed;
+    background: linear-gradient(#f5f5f5, #d5d5d5);
+}
+mat-card {
+    border-radius: 0%;
+}
+.card-holder {
+    min-height: 500px; 
+    padding: 10px;
+    border: 1px dashed transparent;
+    transition: background-color 0.2s ease;
+}
+
+.cdk-drop-list-receiving {
+    background-color: rgba(0, 82, 204, 0.05);
+    border-color: #0052cc;
+}
+
+@media (min-width: 769px) {
+    .card-holder {
+        height: calc(100vh - 200px); 
+        overflow-y: auto;          
+    }
+}

@@ -1,0 +1,24 @@
+<div class="container mt-5" style="max-width: 600px;">
+        <mat-card-header class="d-flex justify-content-center">
+          <mat-card-title>User Profile</mat-card-title>
+        </mat-card-header>
+          
+            <p><strong>Name:</strong> {{ authService.currentUser()?.name }}</p>
+            <p><strong>Email:</strong> {{ authService.currentUser()?.email }}</p>
+                    
+          <div class="d-flex justify-content-center">
+            <button 
+                mat-stroked-button 
+                color="primary" 
+                routerLink="/dashboard" 
+                class="sharp-button"
+              >
+                <- Back to Board
+            </button>
+            <button mat-flat-button 
+                    style="background-color: #f44336; color: white; border-radius: 0;" 
+                    (click)="confirmDelete()">
+              Delete User
+            </button>
+          </div>
+    </div>

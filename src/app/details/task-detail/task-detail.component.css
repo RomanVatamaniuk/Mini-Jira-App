@@ -1,0 +1,49 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.detail-card {
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+.full-description {
+  white-space: pre-wrap;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  background: #ebecf0;
+  color: #44546f;
+  font-weight: bold;
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  color: #666;
+}
+
+.sharp-button {
+  border-radius: 0 !important;
+}
+
+.sharp-button ::ng-deep .mdc-button,
+.sharp-button ::ng-deep .mat-mdc-button-touch-target {
+  border-radius: 0 !important;
+}
+
+.action-row button {
+  border-radius: 0 !important;
+}
+
+.status-To-Do { background: #dfe1e6; }
+.status-In-Progress { background: #deebff; color: #0052cc; }
+.status-QA { background: #fff0b3; color: #856604; }
+.status-Done { background: #e3fcef; color: #006644; }

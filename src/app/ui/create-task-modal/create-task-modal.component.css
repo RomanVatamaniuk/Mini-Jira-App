@@ -1,0 +1,46 @@
+.responsive-form {
+  width: 100%;
+  padding: 10px 0;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap; 
+}
+
+.form-row > * {
+  flex: 1;
+  min-width: 150px; 
+}
+
+button {
+  border-radius: 0 !important;
+}
+
+::ng-deep .mdc-button, 
+::ng-deep .mdc-button__ripple,
+::ng-deep .mat-mdc-raised-button {
+  border-radius: 0 !important;
+}
+
+.responsive-form {
+  width: 100%;
+  padding: 10px 0;
+}
+
+@media (max-width: 600px) {
+  mat-dialog-content {
+    padding: 0 16px !important;
+    max-height: 70vh; 
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
